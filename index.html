@@ -264,6 +264,46 @@ background:rgba(255,255,255,.85);
     overflow: hidden;
   }
 
+  /* Extra framed Mehndi photo placeholder. Replace the placeholder div with <img src="mehndi.png" alt="Mehndi celebration"> after uploading mehndi.png to the repository root. */
+  .mehndi-photo-frame {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    aspect-ratio: 4 / 5;
+    transform: scale(0.5);
+    opacity: 0;
+    transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s, opacity 0.6s ease 0.1s;
+  }
+  .wardrobe-pop-section.is-active .mehndi-photo-frame {
+    transform: scale(1);
+    opacity: 1;
+  }
+  .mehndi-photo-placeholder {
+    position: absolute;
+    inset: 12%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #f6e9e8;
+    color: #7b2d42;
+    font-family: 'Cormorant', serif;
+    font-size: 22px;
+    border: 1px dashed #9b6a70;
+    padding: 12px;
+  }
+  .mehndi-photo-placeholder small { font-size: 14px; }
+  .mehndi-decorative-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+  }
+
   /* --- THE TITLE --- */
   .wardrobe-title {
     position: relative; /* Floats on top of the background */
@@ -1059,6 +1099,16 @@ background:rgba(255,255,255,.85);
              </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXTRA MEHNDI PHOTO SECTION: replace the placeholder with an image named mehndi.png -->
+  <div class="wardrobe-pop-section mehndi-photo-section">
+    <div class="wardrobe-bg-wrapper">
+      <div class="mehndi-photo-frame wardrobe-img-pop">
+        <div class="mehndi-photo-placeholder">Add your Mehndi photo here<br><small>Upload it as mehndi.png</small></div>
+        <img src="frame.png" class="mehndi-decorative-frame" alt="" aria-hidden="true">
       </div>
     </div>
   </div>
